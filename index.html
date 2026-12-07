@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>NEXORA Browser</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef2ff;color:#111827}
+    header{background:#172554;color:white;padding:18px 16px;font-size:22px;font-weight:700}
+    main{padding:18px;max-width:760px;margin:auto}
+    .search{display:flex;gap:8px;background:white;padding:10px;border-radius:16px;box-shadow:0 4px 18px #0001}
+    input{min-width:0;flex:1;border:0;outline:0;font-size:16px;padding:10px}
+    button{border:0;border-radius:12px;background:#2563eb;color:white;padding:12px 16px;font-size:15px}
+    .links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+    .links a{background:white;padding:18px;border-radius:14px;text-decoration:none;color:#172554;font-weight:600;text-align:center}
+    .note{margin-top:22px;color:#4b5563;font-size:14px;line-height:1.5}
+  </style>
+</head>
+<body>
+  <header>NEXORA Browser</header>
+  <main>
+    <form class="search" id="searchForm">
+      <input id="query" aria-label="Search or enter website" placeholder="Search or enter website">
+      <button type="submit">Go</button>
+    </form>
+    <section class="links" aria-label="Quick links">
+      <a href="https://www.google.com">Google</a>
+      <a href="https://www.youtube.com">YouTube</a>
+      <a href="https://www.wikipedia.org">Wikipedia</a>
+      <a href="https://www.facebook.com">Facebook</a>
+    </section>
+    <p class="note">Welcome to the first NEXORA prototype. Enter a search term or website address above. This is a starter web app, not yet a full Android browser.</p>
+  </main>
+  <script>
+    const form=document.getElementById('searchForm');
+    const input=document.getElementById('query');
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      let value=input.value.trim();
+      if(!value)return;
+      const hasProtocol=/^https?:\/\//i.test(value);
+      const looksLikeDomain=/^[^\s.]+\.[^\s.]+/.test(value);
+      const url=hasProtocol?value:(looksLikeDomain?'https://'+value:'https://www.google.com/search?q='+encodeURIComponent(value));
+      window.location.href=url;
+    });
+    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+  </script>
+</body>
+</html>
