@@ -1,51 +1,129 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172554">
-  <title>NEXORA Browser</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <style>
-    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef2ff;color:#111827}
-    header{background:#172554;color:white;padding:18px 16px;font-size:22px;font-weight:700}
-    main{padding:18px;max-width:760px;margin:auto}
-    .search{display:flex;gap:8px;background:white;padding:10px;border-radius:16px;box-shadow:0 4px 18px #0001}
-    input{min-width:0;flex:1;border:0;outline:0;font-size:16px;padding:10px}
-    button{border:0;border-radius:12px;background:#2563eb;color:white;padding:12px 16px;font-size:15px}
-    .links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
-    .links a{background:white;padding:18px;border-radius:14px;text-decoration:none;color:#172554;font-weight:600;text-align:center}
-    .note{margin-top:22px;color:#4b5563;font-size:14px;line-height:1.5}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>NEXORA Browser</title>
+<style>
+:root{--bg:#eef2ff;--panel:#fff;--ink:#172554;--muted:#64748b;--line:#dbe3f2;--accent:#2563eb;--soft:#e8efff;--shadow:0 10px 28px rgba(25,45,95,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transition:.2s}
+body.dark{--bg:#0b1220;--panel:#121d30;--ink:#e7efff;--muted:#9aabc4;--line:#283750;--accent:#7da7ff;--soft:#1b2b49;--shadow:0 10px 28px rgba(0,0,0,.24)}
+header{background:#172554;color:white;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:3}
+.brand{font-size:21px;font-weight:800;letter-spacing:.2px}.brand span{color:#93c5fd}
+.actions{display:flex;gap:8px}.iconbtn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:white;border-radius:12px;padding:9px 11px;font-size:17px}
+main{max-width:760px;margin:auto;padding:22px 16px 44px}.searchbox{display:flex;gap:8px;background:var(--panel);padding:10px;border-radius:22px;box-shadow:var(--shadow);margin:8px 0 18px}
+.searchbox input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-size:17px;padding:9px}
+button,.btn{cursor:pointer;border:0;border-radius:13px;background:var(--accent);color:white;padding:11px 16px;font-size:15px;font-weight:650}
+.secondary{background:var(--soft);color:var(--ink)}.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+h2{font-size:17px;margin:24px 2px 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.site{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px 12px;text-align:center;color:var(--ink);font-weight:700;box-shadow:var(--shadow);text-decoration:none}
+.site small{display:block;color:var(--muted);font-weight:500;margin-top:4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:var(--shadow)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row strong{overflow-wrap:anywhere}.muted{color:var(--muted);font-size:13px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
+.item .url{min-width:0;overflow-wrap:anywhere;font-size:14px}.item .tools{display:flex;gap:6px;flex-shrink:0}.tiny{padding:7px 9px;font-size:13px;border-radius:10px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 8px}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:9px 12px}
+.tab.active{background:var(--soft);border-color:var(--accent)}
+.paneltitle{display:flex;align-items:center;justify-content:space-between;gap:10px}
+input[type=text],input[type=url]{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px;font-size:15px;outline:none}
+.formrow{display:flex;gap:8px;margin-top:10px}.formrow input{min-width:0;flex:1}
+.notice{background:var(--soft);border-radius:13px;padding:12px;color:var(--muted);font-size:13px;line-height:1.5;margin-top:14px}
+.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
 </head>
 <body>
-  <header>NEXORA Browser</header>
-  <main>
-    <form class="search" id="searchForm">
-      <input id="query" aria-label="Search or enter website" placeholder="Search or enter website">
-      <button type="submit">Go</button>
-    </form>
-    <section class="links" aria-label="Quick links">
-      <a href="https://www.google.com">Google</a>
-      <a href="https://www.youtube.com">YouTube</a>
-      <a href="https://www.wikipedia.org">Wikipedia</a>
-      <a href="https://www.facebook.com">Facebook</a>
-    </section>
-    <p class="note">Welcome to the first NEXORA prototype. Enter a search term or website address above. This is a starter web app, not yet a full Android browser.</p>
-  </main>
-  <script>
-    const form=document.getElementById('searchForm');
-    const input=document.getElementById('query');
-    form.addEventListener('submit',e=>{
-      e.preventDefault();
-      let value=input.value.trim();
-      if(!value)return;
-      const hasProtocol=/^https?:\/\//i.test(value);
-      const looksLikeDomain=/^[^\s.]+\.[^\s.]+/.test(value);
-      const url=hasProtocol?value:(looksLikeDomain?'https://'+value:'https://www.google.com/search?q='+encodeURIComponent(value));
-      window.location.href=url;
-    });
-    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-  </script>
+<header>
+  <div class="brand">NEXORA <span>Browser</span></div>
+  <div class="actions">
+    <button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+    <button class="iconbtn" id="bookmarkCurrent" aria-label="Bookmark current address">☆</button>
+  </div>
+</header>
+<main>
+  <div class="tabs" id="tabs"></div>
+  <form class="searchbox" id="searchForm">
+    <input id="address" type="text" placeholder="Search or enter website address" autocomplete="url">
+    <button type="submit">Go</button>
+  </form>
+  <div class="row">
+    <span class="muted" id="greeting">Fast, smart & simple</span>
+    <button class="secondary tiny" id="newTab">＋ New tab</button>
+  </div>
+
+  <section id="homeSection">
+    <h2>Quick access</h2>
+    <div class="grid">
+      <a class="site" href="https://www.google.com" data-url="https://www.google.com">🔎 Google<small>Search the web</small></a>
+      <a class="site" href="https://www.youtube.com" data-url="https://www.youtube.com">▶ YouTube<small>Watch videos</small></a>
+      <a class="site" href="https://www.wikipedia.org" data-url="https://www.wikipedia.org">📚 Wikipedia<small>Explore knowledge</small></a>
+      <a class="site" href="https://www.facebook.com" data-url="https://www.facebook.com">ⓕ Facebook<small>Social network</small></a>
+    </div>
+    <h2>Recent visits</h2>
+    <div class="card" id="recentList"><div class="muted">Your recent websites will appear here.</div></div>
+  </section>
+
+  <section class="card hidden" id="bookmarksSection">
+    <div class="paneltitle"><h2 style="margin:0">☆ Bookmarks</h2><button class="ghost tiny" data-close="bookmarksSection">Close</button></div>
+    <div id="bookmarkList"></div>
+  </section>
+
+  <section class="card hidden" id="downloadsSection">
+    <div class="paneltitle"><h2 style="margin:0">⬇ Download links</h2><button class="ghost tiny" data-close="downloadsSection">Close</button></div>
+    <p class="muted">Add a file link here, then open it to download using your phone's browser.</p>
+    <form id="downloadForm" class="formrow"><input id="downloadUrl" type="url" placeholder="https://example.com/file.pdf" required><button type="submit">Add</button></form>
+    <div id="downloadList"></div>
+    <div class="notice">This web version cannot monitor all downloads on your phone. Actual downloads are managed by Android and the browser app.</div>
+  </section>
+
+  <section class="card hidden" id="settingsSection">
+    <div class="paneltitle"><h2 style="margin:0">⚙ Settings</h2><button class="ghost tiny" data-close="settingsSection">Close</button></div>
+    <div class="item"><div><strong>Dark mode</strong><div class="muted">Change the appearance</div></div><button class="secondary tiny" id="themeBtn2">Toggle</button></div>
+    <div class="item"><div><strong>Clear recent visits</strong><div class="muted">Remove saved visit history</div></div><button class="ghost tiny" id="clearHistory">Clear</button></div>
+    <div class="item"><div><strong>Clear bookmarks</strong><div class="muted">Remove all saved bookmarks</div></div><button class="ghost tiny" id="clearBookmarks">Clear</button></div>
+  </section>
+
+  <section class="card">
+    <div class="paneltitle"><strong>Browser tools</strong><span class="muted">NEXORA</span></div>
+    <div class="grid" style="margin-top:12px">
+      <button class="secondary" id="showBookmarks">☆ Bookmarks</button>
+      <button class="secondary" id="showDownloads">⬇ Downloads</button>
+      <button class="secondary" id="showSettings">⚙ Settings</button>
+      <button class="secondary" id="showHome">⌂ Home</button>
+    </div>
+  </section>
+  <div class="notice"><strong>About this version:</strong> NEXORA is a browser-style web app prototype. Websites open in a new browser tab. Real embedded browsing, Android system download control, and native multi-window tabs require a dedicated Android app.</div>
+</main>
+<footer>© 2026 NEXORA Browser · Fast, Smart & Simple</footer>
+<script>
+const $=id=>document.getElementById(id);
+const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('nexora_'+k))??d}catch{return d}};
+const put=(k,v)=>localStorage.setItem('nexora_'+k,JSON.stringify(v));
+let tabs=get('tabs',[{id:1,title:'Home',url:''}]),active=get('active',1);
+let bookmarks=get('bookmarks'),historyItems=get('history'),downloads=get('downloads');
+function safeUrl(raw){let s=raw.trim();if(!s)return '';if(!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(s)){if(s.includes('.')&&!s.includes(' '))s='https://'+s;else s='https://www.google.com/search?q='+encodeURIComponent(s)}return s}
+function drawTabs(){ $('tabs').innerHTML='';tabs.forEach(t=>{let b=document.createElement('button');b.className='tab'+(t.id===active?' active':'');b.textContent=t.title+' ×';b.onclick=()=>{if(t.id===active){tabs=tabs.filter(x=>x.id!==t.id);if(!tabs.length)tabs=[{id:Date.now(),title:'Home',url:''}];active=tabs[0].id}else active=t.id;saveTabs();};$('tabs').append(b)});put('tabs',tabs);put('active',active)}
+function saveTabs(){put('tabs',tabs);put('active',active);drawTabs()}
+function openSite(raw,title){let url=safeUrl(raw);if(!url)return;let tab=tabs.find(t=>t.id===active);if(tab){tab.url=url;tab.title=title||new URL(url).hostname}else{tab={id:Date.now(),url,title:title||'Website'};tabs.push(tab);active=tab.id}saveTabs();let list=[{url,title:title||new URL(url).hostname,date:Date.now()},...historyItems.filter(x=>x.url!==url)].slice(0,12);historyItems=list;put('history',list);renderHistory();window.open(url,'_blank','noopener');}
+$('searchForm').addEventListener('submit',e=>{e.preventDefault();openSite($('address').value)});
+$('newTab').onclick=()=>{let t={id:Date.now(),title:'Home',url:''};tabs.push(t);active=t.id;saveTabs();$('address').value='';showOnly('homeSection')};
+document.querySelectorAll('.site').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openSite(a.dataset.url,a.textContent.trim())}));
+function renderHistory(){let el=$('recentList');el.innerHTML='';if(!historyItems.length){el.innerHTML='<div class="muted">Your recent websites will appear here.</div>';return}historyItems.slice(0,6).forEach(x=>addLinkItem(el,x.url,x.title,'Open',()=>openSite(x.url,x.title)))}
+function addLinkItem(parent,url,title,action,fn,removeFn){let d=document.createElement('div');d.className='item';let info=document.createElement('div');info.className='url';let b=document.createElement('strong');b.textContent=title||url;let small=document.createElement('div');small.className='muted';small.textContent=url;info.append(b,small);let tools=document.createElement('div');tools.className='tools';let go=document.createElement('button');go.className='secondary tiny';go.textContent=action;go.onclick=fn;tools.append(go);if(removeFn){let rm=document.createElement('button');rm.className='ghost tiny';rm.textContent='×';rm.onclick=removeFn;tools.append(rm)}d.append(info,tools);parent.append(d)}
+function renderBookmarks(){let el=$('bookmarkList');el.innerHTML='';if(!bookmarks.length){el.innerHTML='<p class="muted">No bookmarks yet. Use ☆ in the header to save a website.</p>';return}bookmarks.forEach((x,i)=>addLinkItem(el,x.url,x.title,'Open',()=>openSite(x.url,x.title),()=>{bookmarks.splice(i,1);put('bookmarks',bookmarks);renderBookmarks()}))}
+$('bookmarkCurrent').onclick=()=>{let raw=$('address').value||tabs.find(t=>t.id===active)?.url;if(!raw){alert('Enter a website address first.');return}let url=safeUrl(raw);if(!bookmarks.some(x=>x.url===url)){bookmarks.unshift({url,title:new URL(url).hostname});put('bookmarks',bookmarks);alert('Bookmark saved!')}else alert('Already bookmarked.');renderBookmarks()};
+function renderDownloads(){let el=$('downloadList');el.innerHTML='';if(!downloads.length){el.innerHTML='<p class="muted">No download links saved yet.</p>';return}downloads.forEach((x,i)=>addLinkItem(el,x.url,x.name||x.url,'Download',()=>window.open(x.url,'_blank','noopener'),()=>{downloads.splice(i,1);put('downloads',downloads);renderDownloads()}))}
+$('downloadForm').onsubmit=e=>{e.preventDefault();let url=safeUrl($('downloadUrl').value);if(!url)return;downloads.unshift({url,name:new URL(url).pathname.split('/').pop()||new URL(url).hostname});put('downloads',downloads);$('downloadUrl').value='';renderDownloads()};
+function showOnly(id){['homeSection','bookmarksSection','downloadsSection','settingsSection'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+$('showBookmarks').onclick=()=>{renderBookmarks();showOnly('bookmarksSection')};$('showDownloads').onclick=()=>{renderDownloads();showOnly('downloadsSection')};$('showSettings').onclick=()=>showOnly('settingsSection');$('showHome').onclick=()=>showOnly('homeSection');
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>showOnly('homeSection'));
+function setTheme(){document.body.classList.toggle('dark',get('dark',false));$('themeBtn').textContent=document.body.classList.contains('dark')?'☀':'☾';put('dark',document.body.classList.contains('dark'))}
+function toggleTheme(){put('dark',!get('dark',false));setTheme()}
+$('themeBtn').onclick=toggleTheme;$('themeBtn2').onclick=toggleTheme;
+$('clearHistory').onclick=()=>{historyItems=[];put('history',historyItems);renderHistory();alert('Recent visits cleared.')};
+$('clearBookmarks').onclick=()=>{bookmarks=[];put('bookmarks',bookmarks);renderBookmarks();alert('Bookmarks cleared.')};
+setTheme();drawTabs();renderHistory();renderBookmarks();renderDownloads();
+</script>
 </body>
 </html>
